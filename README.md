@@ -1,6 +1,6 @@
 # Dock TickerTape
 
-![Dock TickerTape preview](preview.gif)
+[Watch Dock TickerTape in action](https://muse.ai/s/dock-tickertape-baepo-hompeiji-xkl74xgxoxqqkxmxm/MvNK5q5lmoSAE3G9UBtJI2PZ9eEe0vVyL83fRo_ybj0)
 
 © 2026 vividii kim · Version 1.0
 
