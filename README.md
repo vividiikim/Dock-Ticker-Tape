@@ -9,16 +9,16 @@
 A live market ticker tape that runs along your Dock / taskbar,
 using free data sources only (no TradingView).
 
-## Downloads
-
-See [Releases](https://github.com/vividiikim/DockTickerTape/releases)
-for downloadable builds. Latest: https://github.com/vividiikim/DockTickerTape/releases/latest
-
 ## Source code
 
 - **macOS** — [`macos/`](macos/) · [macOS README](macos/README.md)
 - **Windows (Beta, coming soon)** — [`windows/`](windows/) · [Windows README](windows/README.md)
 - Repository: https://github.com/vividiikim/DockTickerTape
+
+## Downloads
+
+See [Releases](https://github.com/vividiikim/DockTickerTape/releases)
+for downloadable builds. Latest: https://github.com/vividiikim/DockTickerTape/releases/latest
 
 ## Support / About
 
