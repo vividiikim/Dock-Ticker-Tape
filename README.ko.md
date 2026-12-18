@@ -20,6 +20,14 @@ TradingView 없이 무료 데이터 소스만으로 동작합니다.
 - **Windows (Beta, 준비 중)** — [`windows/`](windows/) · [Windows README](windows/README.ko.md)
 - 저장소: https://github.com/vividiikim/DockTickerTape
 
+## 후원 / 정보
+
+- 제작: vividii kim. © 2026 vividii kim. All rights reserved.
+- 후원: [Buy Me a Coffee](https://buymeacoffee.com/vividiikim) (QR 코드는 설정창 맨 아래와 앱 정보에 표시됩니다)
+- 홈페이지: https://muse.ai/s/dock-tickertape-baepo-hompeiji-xkl74xgxoxqqkxmxm/MvNK5q5lmoSAE3G9UBtJI2PZ9eEe0vVyL83fRo_ybj0
+- 기본 언어는 영어입니다. 기존 설정이 있는 사용자는 설정한 언어가 유지됩니다.
+- 기본 종목/옵션은 제작자가 내보낸 설정 파일을 기준으로 합니다.
+
 ## 앱 설명
 
 © 2026 vividii kim · Version 1.0
@@ -100,11 +108,3 @@ PYTH:NVDA | NVDA
 - 코인(Binance/Bybit/OKX/Upbit)은 웹소켓 실시간 스트리밍입니다. 끊기면 자동 재연결하고, 그 동안은 폴링으로 폴백합니다.
 - 주식 갱신 주기: 5~300초 (기본 15초). 주식/지수(Yahoo)에만 적용됩니다. 너무 짧으면 소스 차단 위험이 커집니다.
 - 알림 쿨다운: 0이면 기준 돌파 시 1회만 알림. 숫자를 넣으면 같은 종목·같은 방향 반복 알림이 그 간격 이상일 때만 가고, 기준 위에 계속 있으면 쿨다운마다 재알림합니다.
-
-## 후원 / 정보
-
-- 제작: vividii kim. © 2026 vividii kim. All rights reserved.
-- 후원: [Buy Me a Coffee](https://buymeacoffee.com/vividiikim) (QR 코드는 설정창 맨 아래와 앱 정보에 표시됩니다)
-- 홈페이지: https://muse.ai/s/dock-tickertape-baepo-hompeiji-xkl74xgxoxqqkxmxm/MvNK5q5lmoSAE3G9UBtJI2PZ9eEe0vVyL83fRo_ybj0
-- 기본 언어는 영어입니다. 기존 설정이 있는 사용자는 설정한 언어가 유지됩니다.
-- 기본 종목/옵션은 제작자가 내보낸 설정 파일을 기준으로 합니다.

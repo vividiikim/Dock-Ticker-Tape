@@ -20,6 +20,12 @@ for downloadable builds. Latest: https://github.com/vividiikim/DockTickerTape/re
 - **Windows (Beta, coming soon)** — [`windows/`](windows/) · [Windows README](windows/README.md)
 - Repository: https://github.com/vividiikim/DockTickerTape
 
+## Support / About
+
+- Created by vividii kim. © 2026 vividii kim. All rights reserved.
+- Support: [Buy Me a Coffee](https://buymeacoffee.com/vividiikim) (QR code is shown at the bottom of Settings and in About)
+- Homepage: https://muse.ai/s/dock-tickertape-baepo-hompeiji-xkl74xgxoxqqkxmxm/MvNK5q5lmoSAE3G9UBtJI2PZ9eEe0vVyL83fRo_ybj0
+
 ## About the app
 
 [Watch Dock TickerTape in action](https://muse.ai/s/dock-tickertape-baepo-hompeiji-xkl74xgxoxqqkxmxm/MvNK5q5lmoSAE3G9UBtJI2PZ9eEe0vVyL83fRo_ybj0)
@@ -32,7 +38,6 @@ Settings are kept in the existing path
 so previous settings are preserved. The default language is English;
 existing users keep the language they already chose. Default symbols
 and options come from the creator's exported settings file.
-
 
 ## Layout
 - `ticker_template.html`: display template (separate file), copied into
@@ -136,9 +141,3 @@ PYTH:NVDA | NVDA
   number, repeat alerts for the same symbol/direction are spaced at
   least that far apart, and staying above the threshold re-alerts
   every cooldown.
-
-## Support / About
-
-- Created by vividii kim. © 2026 vividii kim. All rights reserved.
-- Support: [Buy Me a Coffee](https://buymeacoffee.com/vividiikim) (QR code is shown at the bottom of Settings and in About)
-- Homepage: https://muse.ai/s/dock-tickertape-baepo-hompeiji-xkl74xgxoxqqkxmxm/MvNK5q5lmoSAE3G9UBtJI2PZ9eEe0vVyL83fRo_ybj0
