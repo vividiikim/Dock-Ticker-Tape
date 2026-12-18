@@ -1,5 +1,7 @@
 # Dock TickerTape
 
+![Dock TickerTape preview](preview.gif)
+
 © 2026 vividii kim · Version 1.0
 
 Runs on free data sources only, without TradingView.
