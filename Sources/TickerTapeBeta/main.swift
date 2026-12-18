@@ -3,6 +3,7 @@ import AppKit
 import UniformTypeIdentifiers
 import WebKit
 import UserNotifications
+import ServiceManagement
 
 struct Symbol: Codable {
     var proName: String
@@ -591,6 +592,7 @@ func L(_ en: String, _ ko: String) -> String { appLanguage == "ko" ? ko : en }
 let TR: [String: String] = [
     "Settings…": "설정…",
     "Refresh": "새로고침",
+    "Launch at Login": "로그인 시 자동 실행",
     "Reset to Defaults": "기본값으로 리셋",
     "About Dock TickerTape": "Dock TickerTape 정보",
     "Homepage": "홈페이지",
@@ -850,7 +852,7 @@ final class MenuTickerView: NSView {
     }
 }
 
-final class AppDelegate: NSObject, NSApplicationDelegate, WKScriptMessageHandler, NSTextFieldDelegate {
+final class AppDelegate: NSObject, NSApplicationDelegate, WKScriptMessageHandler, NSTextFieldDelegate, NSMenuDelegate {
     var menuFlashTimer: Timer?
     var menuTickerTimer: Timer?
     var menuTickerView: MenuTickerView?
@@ -945,6 +947,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, WKScriptMessageHandler
     var window: NSWindow!
     var webView: WKWebView!
     var statusItem: NSStatusItem!
+    var launchAtLoginItem: NSMenuItem?
     var editorWindow: NSWindow?
     var leftView: NSTextView!
     var speedLeftField: NSTextField!
@@ -1175,8 +1178,13 @@ final class AppDelegate: NSObject, NSApplicationDelegate, WKScriptMessageHandler
         menu.addItem(NSMenuItem(title: T("Settings…"), action: #selector(openEditor), keyEquivalent: ","))
         menu.addItem(NSMenuItem(title: T("Refresh"), action: #selector(reload), keyEquivalent: "r"))
         menu.addItem(NSMenuItem.separator())
+        let launchItem = NSMenuItem(title: T("Launch at Login"), action: #selector(toggleLaunchAtLogin(_:)), keyEquivalent: "")
+        launchAtLoginItem = launchItem
+        menu.addItem(launchItem)
         menu.addItem(NSMenuItem(title: T("About Dock TickerTape"), action: #selector(showAbout), keyEquivalent: ""))
         menu.addItem(NSMenuItem(title: T("Quit Dock TickerTape"), action: #selector(quit), keyEquivalent: "q"))
+        menu.delegate = self
+        refreshLaunchAtLoginItem()
         statusItem.menu = menu
 
         updateMenuTicker()
@@ -2313,6 +2321,49 @@ final class AppDelegate: NSObject, NSApplicationDelegate, WKScriptMessageHandler
 
     @objc func reload() { loadTicker(); refreshQuotes(includeStocks: true) }
     @objc func quit() { NSApp.terminate(nil) }
+
+    // 로그인 시 자동 실행 (macOS 13+ SMAppService). 상태는 시스템이 보관하므로
+    // 설정 파일에는 저장하지 않고, 메뉴를 열 때마다 실제 상태를 읽어 체크를 맞춘다.
+    func refreshLaunchAtLoginItem() {
+        guard let item = launchAtLoginItem else { return }
+        item.title = T("Launch at Login")
+        if #available(macOS 13.0, *) {
+            item.isEnabled = true
+            item.state = SMAppService.mainApp.status == .enabled ? .on : .off
+        } else {
+            item.isEnabled = false
+            item.state = .off
+        }
+    }
+
+    func menuWillOpen(_ menu: NSMenu) {
+        refreshLaunchAtLoginItem()
+    }
+
+    @objc func toggleLaunchAtLogin(_ sender: NSMenuItem) {
+        guard #available(macOS 13.0, *) else { return }
+        do {
+            if SMAppService.mainApp.status == .enabled {
+                try SMAppService.mainApp.unregister()
+            } else if SMAppService.mainApp.status == .requiresApproval {
+                SMAppService.openSystemSettingsLoginItems()
+            } else {
+                try SMAppService.mainApp.register()
+            }
+        } catch {
+            let alert = NSAlert()
+            alert.alertStyle = .warning
+            alert.messageText = L("Could not change Launch at Login.", "로그인 시 자동 실행을 바꾸지 못했어.")
+            alert.informativeText = L("Allow Dock TickerTape in System Settings > General > Login Items, then try again.\n\n", "시스템 설정 > 일반 > 로그인 항목에서 Dock TickerTape를 허용한 뒤 다시 시도해줘.\n\n") + error.localizedDescription
+            alert.addButton(withTitle: L("Open Login Items Settings", "로그인 항목 설정 열기"))
+            alert.addButton(withTitle: L("OK", "확인"))
+            NSApp.activate(ignoringOtherApps: true)
+            if alert.runModal() == .alertFirstButtonReturn {
+                SMAppService.openSystemSettingsLoginItems()
+            }
+        }
+        refreshLaunchAtLoginItem()
+    }
 
     // 출처 색상 컬러웰 4개만 기본값으로 되돌린다 (설정 파일/화면은 저장 시 반영).
     @objc func resetSourceColors() {
@@ -3509,7 +3560,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, WKScriptMessageHandler
         appLanguage = cfg.language
         saveConfig(cfg)
         // 언어 변경 반영: 메뉴 제목 갱신 + 설정 창 다시 열기
-        let menuTitles = ["Dock TickerTape", "", "Settings…", "Refresh", "", "About Dock TickerTape", "Quit Dock TickerTape"]
+        let menuTitles = ["Dock TickerTape", "", "Settings…", "Refresh", "", "Launch at Login", "About Dock TickerTape", "Quit Dock TickerTape"]
         if let menu = statusItem.menu {
             for (i, item) in menu.items.enumerated() where i < menuTitles.count && !menuTitles[i].isEmpty {
                 item.title = T(menuTitles[i])

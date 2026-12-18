@@ -25,6 +25,9 @@ and options come from the creator's exported settings file.
   handled by the Swift quote store. The display (JS) only draws the
   render data Swift pushes to it.
 
+## Launch at Login
+Use the menu-bar icon menu > **Launch at Login** to start Dock TickerTape automatically when you log in (macOS 13 or later). Toggle it off in the same menu.
+
 ## Build
 Double-click `build.command` to build, install into /Applications,
 and launch. (If blocked: right-click → Open, or System Settings →
