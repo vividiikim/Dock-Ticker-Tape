@@ -13,12 +13,12 @@ TradingView 없이 무료 데이터 소스만으로 동작합니다.
 
 - **macOS** — [`macos/`](macos/) · [macOS README](macos/README.ko.md)
 - **Windows (Beta, 준비 중)** — [`windows/`](windows/) · [Windows README](windows/README.ko.md)
-- 저장소: https://github.com/vividiikim/DockTickerTape
+- 저장소: https://github.com/vividiikim/Dock-Ticker-Tape
 
 ## 다운로드
 
-다운로드 빌드는 [Releases](https://github.com/vividiikim/DockTickerTape/releases)를 보세요.
-최신 릴리즈: https://github.com/vividiikim/DockTickerTape/releases/latest
+다운로드 빌드는 [Releases](https://github.com/vividiikim/Dock-Ticker-Tape/releases)를 보세요.
+최신 릴리즈: https://github.com/vividiikim/Dock-Ticker-Tape/releases/latest
 
 ## 후원 / 정보
 

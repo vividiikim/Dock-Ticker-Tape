@@ -13,12 +13,12 @@ using free data sources only (no TradingView).
 
 - **macOS** — [`macos/`](macos/) · [macOS README](macos/README.md)
 - **Windows (Beta, coming soon)** — [`windows/`](windows/) · [Windows README](windows/README.md)
-- Repository: https://github.com/vividiikim/DockTickerTape
+- Repository: https://github.com/vividiikim/Dock-Ticker-Tape
 
 ## Downloads
 
-See [Releases](https://github.com/vividiikim/DockTickerTape/releases)
-for downloadable builds. Latest: https://github.com/vividiikim/DockTickerTape/releases/latest
+See [Releases](https://github.com/vividiikim/Dock-Ticker-Tape/releases)
+for downloadable builds. Latest: https://github.com/vividiikim/Dock-Ticker-Tape/releases/latest
 
 ## Support / About
 
