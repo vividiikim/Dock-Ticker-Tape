@@ -25,6 +25,7 @@ macOS 13 이상이 필요합니다 (Apple Silicon 또는 Intel).
 
 ## 후원 / 정보
 
-- 제작: vividii kim. © 2026 vividii kim. All rights reserved.
+
 Support: [Buy Me a Coffee](https://buymeacoffee.com/vividiikim)<br>
 Homepage: https://muse.ai/s/dock-tickertape-baepo-hompeiji-xkl74xgxoxqqkxmxm/MvNK5q5lmoSAE3G9UBtJI2PZ9eEe0vVyL83fRo_ybj0
+ © 2026 vividii kim. All rights reserved.
