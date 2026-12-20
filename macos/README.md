@@ -28,10 +28,27 @@ and options come from the creator's exported settings file.
 ## Launch at Login
 Use the menu-bar icon menu > **Launch at Login** to start Dock TickerTape automatically when you log in (macOS 13 or later). Toggle it off in the same menu.
 
-## Build
-Double-click `build.command` to build, install into /Applications,
-and launch. (If blocked: right-click → Open, or System Settings →
-Privacy & Security → Open Anyway.)
+## Install
+**DMG (easiest):** download `DockTickerTape_v1.0_macOS.dmg` from
+https://github.com/vividiikim/Dock-Ticker-Tape/releases/latest, open it,
+and drag **Dock TickerTape.app** onto the **Applications** shortcut.
+Then eject the DMG and open the app from Applications.
+
+**First-launch warning:** the app is not notarized by Apple, so macOS may
+block the first launch. Try opening it once, then go to **System Settings
+→ Privacy & Security** and click **Open Anyway** (one time only). On older
+macOS, right-click the app in Applications → **Open** also works.
+
+**Build from source:** double-click `build.command` to build, install into
+/Applications, and launch. Requires the Xcode Command Line Tools
+(`xcode-select --install`).
+
+**Maintainer — make the DMG:** double-click `package-dmg.command` on a Mac.
+It builds a universal binary (Apple Silicon + Intel) when possible,
+assembles and ad-hoc signs `Dock TickerTape.app` (including
+`MenuIcon.png`, `bmc_qr.png`, and `ticker_template.html`), and creates
+`DockTickerTape_v1.0_macOS.dmg` to upload to the GitHub release. Ad-hoc
+signing is not notarization, so the first-launch warning still applies.
 
 ## Data sources
 - Binance / Bybit / OKX: crypto futures and spot

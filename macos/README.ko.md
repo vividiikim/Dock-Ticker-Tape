@@ -15,9 +15,25 @@ TradingView를 쓰지 않고 무료 데이터 소스만으로 동작합니다.
 ## 로그인 시 자동 실행
 메뉴바 아이콘 메뉴 > **로그인 시 자동 실행**을 켜면 로그인할 때 Dock TickerTape가 자동으로 시작됩니다 (macOS 13 이상). 끄는 것도 같은 메뉴에서 합니다.
 
-## 빌드
-`build.command`를 더블클릭하면 빌드해서 /Applications에 넣고 실행합니다.
-(차단되면 우클릭 → 열기, 또는 시스템 설정 → 개인정보 보호 및 보안 → 그래도 열기)
+## 설치
+**DMG (가장 쉬움):** https://github.com/vividiikim/Dock-Ticker-Tape/releases/latest
+에서 `DockTickerTape_v1.0_macOS.dmg`를 받아 열고, **Dock TickerTape.app**을
+**응용 프로그램** 바로가기로 끌어다 넣으세요. 그다음 DMG를 추출하고
+응용 프로그램에서 앱을 실행하세요.
+
+**첫 실행 경고:** 애플 공증을 받지 않은 앱이라 처음 실행할 때 막힐 수
+있습니다. 한 번 실행을 시도한 뒤 **시스템 설정 → 개인정보 보호 및 보안**에서
+**그래도 열기**를 누르세요(처음 한 번만). 구버전 macOS에서는 응용 프로그램에서
+우클릭 → **열기**도 됩니다.
+
+**소스 빌드:** `build.command`를 더블클릭하면 빌드해서 /Applications에 넣고
+실행합니다. Xcode Command Line Tools(`xcode-select --install`)가 필요합니다.
+
+**배포용 DMG 만들기(개발자용):** 맥에서 `package-dmg.command`를 더블클릭하면
+유니버설 바이너리(Apple Silicon + Intel, 가능할 때)로 빌드해
+`Dock TickerTape.app`(`MenuIcon.png`, `bmc_qr.png`, `ticker_template.html` 포함)을
+만들고 임시 서명한 뒤, GitHub 릴리즈에 올릴 `DockTickerTape_v1.0_macOS.dmg`를
+생성합니다. 임시 서명은 공증이 아니므로 첫 실행 경고는 그대로 뜹니다.
 
 ## 데이터 소스
 - Binance / Bybit / OKX: 코인 선물·현물
