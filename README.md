@@ -4,7 +4,7 @@
 
 [Watch Dock TickerTape in action](https://muse.ai/s/dock-tickertape-baepo-hompeiji-xkl74xgxoxqqkxmxm/MvNK5q5lmoSAE3G9UBtJI2PZ9eEe0vVyL83fRo_ybj0)
 
-© 2026 vividii kim · Version 1.0
+Version 1.0
 
 A live market ticker tape that runs along your Dock / taskbar,
 using free data sources only (no TradingView).

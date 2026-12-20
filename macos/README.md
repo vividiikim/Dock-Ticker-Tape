@@ -2,7 +2,7 @@
 
 [Watch Dock TickerTape in action](https://muse.ai/s/dock-tickertape-baepo-hompeiji-xkl74xgxoxqqkxmxm/MvNK5q5lmoSAE3G9UBtJI2PZ9eEe0vVyL83fRo_ybj0)
 
-© 2026 vividii kim · Version 1.0
+Version 1.0
 
 Runs on free data sources only, without TradingView.
 Settings are kept in the existing path
@@ -15,7 +15,7 @@ and options come from the creator's exported settings file.
 - macOS 13 or later (Apple Silicon or Intel)
 
 ## Support / About
-- Created by vividii kim. © 2026 vividii kim. All rights reserved.
+© 2026 vividii kim. All rights reserved.
 - The support QR code is shown at the bottom of Settings and in About.
 
 ## Layout

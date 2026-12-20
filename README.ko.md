@@ -4,7 +4,7 @@
 
 [Dock TickerTape 실행 영상 보기](https://muse.ai/s/dock-tickertape-baepo-hompeiji-xkl74xgxoxqqkxmxm/MvNK5q5lmoSAE3G9UBtJI2PZ9eEe0vVyL83fRo_ybj0)
 
-© 2026 vividii kim · Version 1.0
+Version 1.0
 
 Dock / 작업 표시줄을 따라 흐르는 실시간 시장 티커 테이프입니다.
 TradingView 없이 무료 데이터 소스만으로 동작합니다.
@@ -29,4 +29,4 @@ macOS 13 이상이 필요합니다 (Apple Silicon 또는 Intel).
 Support: [Buy Me a Coffee](https://buymeacoffee.com/vividiikim)<br>
 Homepage: https://muse.ai/s/dock-tickertape-baepo-hompeiji-xkl74xgxoxqqkxmxm/MvNK5q5lmoSAE3G9UBtJI2PZ9eEe0vVyL83fRo_ybj0
 
- © 2026 vividii kim. All rights reserved.
+© 2026 vividii kim. All rights reserved.
