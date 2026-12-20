@@ -3,7 +3,7 @@ import PackageDescription
 
 let package = Package(
     name: "TickerTapeBeta",
-    platforms: [.macOS(.v12)],
+    platforms: [.macOS(.v13)],
     targets: [
         .executableTarget(name: "TickerTapeBeta", path: "Sources/TickerTapeBeta")
     ]

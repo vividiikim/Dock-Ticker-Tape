@@ -11,6 +11,9 @@ so previous settings are preserved. The default language is English;
 existing users keep the language they already chose. Default symbols
 and options come from the creator's exported settings file.
 
+## Requirements
+- macOS 13 or later (Apple Silicon or Intel)
+
 ## Support / About
 - Created by vividii kim. © 2026 vividii kim. All rights reserved.
 - Support: [Buy Me a Coffee](https://buymeacoffee.com/vividiikim) (QR code is shown at the bottom of Settings and in About)
@@ -36,8 +39,8 @@ Then eject the DMG and open the app from Applications.
 
 **First-launch warning:** the app is not notarized by Apple, so macOS may
 block the first launch. Try opening it once, then go to **System Settings
-→ Privacy & Security** and click **Open Anyway** (one time only). On older
-macOS, right-click the app in Applications → **Open** also works.
+→ Privacy & Security** and click **Open Anyway** (one time only). Right-clicking
+the app in Applications → **Open** also works.
 
 **Build from source:** double-click `build.command` to build, install into
 /Applications, and launch. Requires the Xcode Command Line Tools

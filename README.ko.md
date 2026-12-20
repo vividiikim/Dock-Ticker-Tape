@@ -11,6 +11,8 @@ TradingView 없이 무료 데이터 소스만으로 동작합니다.
 
 ## 다운로드
 
+macOS 13 이상이 필요합니다 (Apple Silicon 또는 Intel).
+
 [Releases](https://github.com/vividiikim/Dock-Ticker-Tape/releases/latest)에서
 `DockTickerTape_v1.0_macOS.dmg`를 받아 열고, **Dock TickerTape.app**을
 **응용 프로그램** 바로가기로 끌어다 넣으세요. 첫 실행 경고 안내는
