@@ -100,8 +100,10 @@ PYTH:NVDA | NVDA
 
 ## 후원 / 정보
 - 만든 사람: vividii kim. © 2026 vividii kim. All rights reserved.
-- 후원: [Buy Me a Coffee](https://buymeacoffee.com/vividiikim) (QR 코드는 설정창 맨 아래와 앱 정보에 표시됩니다)
-- 홈페이지: https://muse.ai/s/dock-tickertape-baepo-hompeiji-xkl74xgxoxqqkxmxm/MvNK5q5lmoSAE3G9UBtJI2PZ9eEe0vVyL83fRo_ybj0
+- 후원 QR 코드는 설정창 맨 아래와 앱 정보에 표시됩니다.
 
 - 기본 언어는 영어입니다. 기존 설정이 있는 사용자는 설정한 언어가 유지됩니다.
 - 기본 종목/옵션은 제작자가 내보낸 설정 파일을 기준으로 합니다.
+
+Support: [Buy Me a Coffee](https://buymeacoffee.com/vividiikim)<br>
+Homepage: https://muse.ai/s/dock-tickertape-baepo-hompeiji-xkl74xgxoxqqkxmxm/MvNK5q5lmoSAE3G9UBtJI2PZ9eEe0vVyL83fRo_ybj0

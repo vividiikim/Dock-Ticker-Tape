@@ -16,8 +16,7 @@ and options come from the creator's exported settings file.
 
 ## Support / About
 - Created by vividii kim. © 2026 vividii kim. All rights reserved.
-- Support: [Buy Me a Coffee](https://buymeacoffee.com/vividiikim) (QR code is shown at the bottom of Settings and in About)
-- Homepage: https://muse.ai/s/dock-tickertape-baepo-hompeiji-xkl74xgxoxqqkxmxm/MvNK5q5lmoSAE3G9UBtJI2PZ9eEe0vVyL83fRo_ybj0
+- The support QR code is shown at the bottom of Settings and in About.
 
 ## Layout
 - `ticker_template.html`: display template (separate file), copied into
@@ -138,3 +137,6 @@ PYTH:NVDA | NVDA
   number, repeat alerts for the same symbol/direction are spaced at
   least that far apart, and staying above the threshold re-alerts
   every cooldown.
+
+Support: [Buy Me a Coffee](https://buymeacoffee.com/vividiikim)<br>
+Homepage: https://muse.ai/s/dock-tickertape-baepo-hompeiji-xkl74xgxoxqqkxmxm/MvNK5q5lmoSAE3G9UBtJI2PZ9eEe0vVyL83fRo_ybj0
