@@ -99,7 +99,6 @@ PYTH:NVDA | NVDA
 - 알림 쿨다운: 0이면 기준 돌파 시 1회만 알림. 숫자를 넣으면 같은 종목·같은 방향 반복 알림이 그 간격 이상일 때만 가고, 기준 위에 계속 있으면 쿨다운마다 재알림합니다.
 
 ## 후원 / 정보
-© 2026 vividii kim. All rights reserved.
 - 후원 QR 코드는 설정창 맨 아래와 앱 정보에 표시됩니다.
 
 - 기본 언어는 영어입니다. 기존 설정이 있는 사용자는 설정한 언어가 유지됩니다.
@@ -107,3 +106,5 @@ PYTH:NVDA | NVDA
 
 Support: [Buy Me a Coffee](https://buymeacoffee.com/vividiikim)<br>
 Homepage: https://muse.ai/s/dock-tickertape-baepo-hompeiji-xkl74xgxoxqqkxmxm/MvNK5q5lmoSAE3G9UBtJI2PZ9eEe0vVyL83fRo_ybj0
+
+© 2026 vividii kim. All rights reserved.

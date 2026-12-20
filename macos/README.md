@@ -9,13 +9,12 @@ Settings are kept in the existing path
 (`~/Library/Application Support/TickerTapeBeta/symbols.json`),
 so previous settings are preserved. The default language is English;
 existing users keep the language they already chose. Default symbols
-and options come from the creator's exported settings file.
+and options come from the exported settings file.
 
 ## Requirements
 - macOS 13 or later (Apple Silicon or Intel)
 
 ## Support / About
-© 2026 vividii kim. All rights reserved.
 - The support QR code is shown at the bottom of Settings and in About.
 
 ## Layout
