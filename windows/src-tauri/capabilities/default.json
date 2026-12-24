@@ -1,0 +1,15 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "default",
+  "description": "Dock TickerTape Beta windows",
+  "windows": ["main", "settings", "about"],
+  "permissions": [
+    "core:default",
+    "core:window:allow-set-size",
+    "core:window:allow-set-position",
+    "core:window:allow-set-ignore-cursor-events",
+    "core:window:allow-show",
+    "core:event:allow-listen",
+    "core:event:allow-emit"
+  ]
+}

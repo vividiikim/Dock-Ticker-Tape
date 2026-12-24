@@ -1,0 +1,394 @@
+<!DOCTYPE html><html><head><meta charset="utf-8">
+<title>Dock TickerTape Beta</title>
+<style>html,body{background:transparent;overflow:hidden;margin:0}</style>
+<script src="shared.js"></script>
+<script src="engine.js"></script>
+</head><body>
+<script>
+"use strict";
+window.__alertBridge=function(msg){
+  try{
+    if(msg.notify){
+      if(window.Notification&&Notification.permission==="granted")
+        new Notification(msg.title,{body:msg.body});
+      else if(window.Notification&&Notification.permission!=="denied")
+        Notification.requestPermission().then(p=>{
+          if(p==="granted")new Notification(msg.title,{body:msg.body});});
+      try{
+        const ctx=new (window.AudioContext||window.webkitAudioContext)();
+        const o=ctx.createOscillator(),g=ctx.createGain();
+        o.frequency.value=880;g.gain.value=0.08;
+        o.connect(g);g.connect(ctx.destination);o.start();
+        g.gain.exponentialRampToValueAtTime(0.0001,ctx.currentTime+0.35);
+        o.stop(ctx.currentTime+0.4);
+      }catch(e){}
+    }
+  }catch(e){}
+};
+window.webkit={messageHandlers:{alert:{postMessage:window.__alertBridge}}};
+// Save & Apply: settings sends the full config through Rust. Store it
+// in THIS window's storage, then reload — never rely on the settings
+// window's localStorage being shared with this window.
+window.__applyConfig=function(cfg){
+  try{saveConfig(cfg);}catch(e){}
+  try{localStorage.removeItem("docktickertape.pendingLive");}catch(e){}
+  location.reload();
+};
+// 템플릿 스크립트가 실행되기 전(부팅 중)이거나 그 스크립트가
+// __setResourceOptions 정의 전에 죽어도 배지 크기/투명도/깜빡임은
+// 적용되게 하는 폴백. 템플릿 스크립트가 실행되면 자기 버전으로
+// 덮어쓴다. CSS 변수는 인라인 스타일이라 나중에 붙는 템플릿
+// 스타일시트의 :root 값보다 우선한다.
+window.__setResourceOptions=function(o){
+  if(!o)return;
+  const root=document.documentElement.style;
+  root.setProperty("--opt-text-shadow",o.noTextShadow?"none":"0 1px 3px rgba(0,0,0,.65)");
+  root.setProperty("--opt-item-filter",o.noBrightnessFilter?"none":"brightness("+(o.brightness||1)+")");
+  if(o.bgRGBA)root.setProperty("--opt-bg",o.bgRGBA);
+  if(o.badgeSize!=null){
+    const px=Math.min(100,Math.max(1,o.badgeSize))+"px";
+    root.setProperty("--badge-size",px);
+    document.querySelectorAll(".badge").forEach(b=>b.style.fontSize=px);
+  }
+  if(o.badgeOpacity!=null){
+    const op=Math.min(1,Math.max(0.1,o.badgeOpacity));
+    root.setProperty("--badge-opacity",op);
+    document.querySelectorAll(".badge").forEach(b=>b.style.opacity=op);
+  }
+  root.setProperty("--opt-badge-anim",o.stopBadgeBlink?"none":"badgeBlink "+(o.badgeSpeed||1)+"s ease-in-out infinite");
+  root.setProperty("--opt-badge-idle-anim",o.stopBadgeBlink?"none":"badgeBlink "+(o.badgeIdleBlinkSpeed||1)+"s ease-in-out infinite");
+  if(o.offsets){
+    for(const id of ["left","row1","row2"]){
+      const v=o.offsets[id];
+      if(v==null||!Number.isFinite(Number(v)))continue;
+      root.setProperty("--offset-"+id,
+        Math.min(500,Math.max(-500,Number(v)))+"px");
+    }
+  }
+};
+function renderSymbols(symbols,cfg){
+  return symbols.map(s=>{
+    const src=effectiveSource(s,cfg),ex=parsePro(s.proName).ex;
+    const label=ex==="BITHUMB"?"BITHUMB→UPBIT":src.toUpperCase();
+    let logo=null;const raw=s.logo||"";
+    if(/^(https?:|data:)/i.test(raw))logo=raw;else logo=builtinLogoURL(s);
+    return {proName:s.proName,title:s.title,logo:logo,key:s.proName+"|"+src,srcLabel:label};
+  });
+}
+function jsonEscaped(symbols,cfg){
+  return JSON.stringify(renderSymbols(symbols,cfg))
+    .replace(/<\//g,"<\\/").replace(/<!--/g,"<\\!--")
+    .replace(/\u2028/g,"\\u2028").replace(/\u2029/g,"\\u2029");
+}
+async function resolveLocalLogos(cfg){
+  const seen=new Set();
+  for(const s of [...cfg.left,...cfg.row1,...cfg.row2]){
+    const raw=s.logo||"";
+    if(!raw||/^(https?:|data:)/i.test(raw)||seen.has(s.proName))continue;
+    seen.add(s.proName);
+    try{
+      const uri=await tauriInvoke("read_logo_file",{path:raw});
+      if(uri)document.querySelectorAll('.item[data-pro="'+CSS.escape(s.proName)+'"] img.logo')
+        .forEach(img=>{img.src=uri;});
+    }catch(e){}
+  }
+}
+function substitute(html,cfg){
+  const rep=(k,v)=>{html=html.split(k).join(String(v));};
+  rep("__SPEED_LEFT__",Math.max(10,cfg.speedLeft));
+  rep("__SPEED_ROW1__",Math.max(10,cfg.speedRow1));
+  rep("__SPEED_ROW2__",Math.max(10,cfg.speedRow2));
+  rep("__OFFSET_LEFT__",cfg.offsetLeft);rep("__OFFSET_ROW1__",cfg.offsetRow1);rep("__OFFSET_ROW2__",cfg.offsetRow2);
+  rep("__LOGO_LEFT__",!!cfg.logoLeft);rep("__LOGO_ROW1__",!!cfg.logoRow1);rep("__LOGO_ROW2__",!!cfg.logoRow2);
+  rep("__WIDTH_ROW1__",Math.max(50,cfg.widthRow1));rep("__WIDTH_ROW2__",Math.max(50,cfg.widthRow2));
+  rep("__LOGO_SIZE_LEFT__",cl(cfg.logoSizeLeft,8,80));
+  rep("__LOGO_SIZE_ROW1__",cl(cfg.logoSizeRow1,8,80));
+  rep("__LOGO_SIZE_ROW2__",cl(cfg.logoSizeRow2,8,80));
+  rep("__FONT_SIZE_LEFT__",cl(cfg.fontSizeLeft,8,40));
+  rep("__FONT_SIZE_ROW1__",cl(cfg.fontSizeRow1,8,40));
+  rep("__FONT_SIZE_ROW2__",cl(cfg.fontSizeRow2,8,40));
+  rep("__GAP_LEFT__",cl(cfg.gapLeft,0,120));rep("__GAP_ROW1__",cl(cfg.gapRow1,0,120));rep("__GAP_ROW2__",cl(cfg.gapRow2,0,120));
+  rep("__ALERT_ENABLED__",!!cfg.alertEnabled);
+  rep("__TICKER_UP__",cl(cfg.tickerUp,1,30));rep("__TICKER_DOWN__",cl(cfg.tickerDown,1,30));
+  rep("__BADGE_UP__",cl(cfg.badgeUp,1,30));rep("__BADGE_DOWN__",cl(cfg.badgeDown,1,30));
+  rep("__ALERT_DURATION__",cfg.alertDuration<=0?0:Math.max(5,Math.round(cfg.alertDuration/5)*5));
+  rep("__ALERT_SPEED__",Math.max(0.2,cfg.alertSpeed));
+  rep("__TICKER_FLASH_DURATION__",cfg.tickerFlashDuration<0?-1:
+      (cfg.tickerFlashDuration===0?0:Math.max(5,Math.round(cfg.tickerFlashDuration/5)*5)));
+  rep("__BADGE_ENABLED__",!!cfg.badgeEnabled);
+  rep("__BADGE_LEFT__",!!cfg.badgeLeft);rep("__BADGE_ROW1__",!!cfg.badgeRow1);rep("__BADGE_ROW2__",!!cfg.badgeRow2);
+  rep("__ALERT_UP_COLOR__",safeColor(cfg.alertUpColor,"#ff3b30"));
+  rep("__ALERT_DOWN_COLOR__",safeColor(cfg.alertDownColor,"#0a84ff"));
+  rep("__FLASH_UP_COLOR__",safeColor(cfg.flashUpColor,"#ff3b30"));
+  rep("__FLASH_DOWN_COLOR__",safeColor(cfg.flashDownColor,"#0a84ff"));
+  rep("__SECTION_FLASH__",!!cfg.sectionFlash);
+  rep("__BORDER_GLOW__",!!cfg.borderGlowEnabled);
+  rep("__SECTION_FLASH_SMOOTH__",!!cfg.sectionFlashSmooth);
+  rep("__NOTIFY__",!!cfg.notifyEnabled);
+  rep("__BADGE_SIZE__",cl(cfg.badgeSize,1,100));
+  const linked=cfg.badgePositionLinked;
+  rep("__BADGE_X_LEFT_UP__",cfg.badgeXLeftUp);rep("__BADGE_Y_LEFT_UP__",cfg.badgeYLeftUp);
+  rep("__BADGE_X_LEFT_DOWN__",linked?cfg.badgeXLeftUp:cfg.badgeXLeftDown);
+  rep("__BADGE_Y_LEFT_DOWN__",linked?cfg.badgeYLeftUp:cfg.badgeYLeftDown);
+  rep("__BADGE_X_ROW1_UP__",cfg.badgeXRow1Up);rep("__BADGE_Y_ROW1_UP__",cfg.badgeYRow1Up);
+  rep("__BADGE_X_ROW1_DOWN__",linked?cfg.badgeXRow1Up:cfg.badgeXRow1Down);
+  rep("__BADGE_Y_ROW1_DOWN__",linked?cfg.badgeYRow1Up:cfg.badgeYRow1Down);
+  rep("__BADGE_X_ROW2_UP__",cfg.badgeXRow2Up);rep("__BADGE_Y_ROW2_UP__",cfg.badgeYRow2Up);
+  rep("__BADGE_X_ROW2_DOWN__",linked?cfg.badgeXRow2Up:cfg.badgeXRow2Down);
+  rep("__BADGE_Y_ROW2_DOWN__",linked?cfg.badgeYRow2Up:cfg.badgeYRow2Down);
+  rep("__BG_RGBA__",backgroundRGBA(cfg));
+  rep("__BADGE_TEXT_UP__",safeColor(cfg.badgeTextUp,"#000000"));
+  rep("__BADGE_TEXT_DOWN__",safeColor(cfg.badgeTextDown,"#ffffff"));
+  rep("__BADGE_OPACITY__",cl(cfg.badgeOpacity,0.1,1));
+  rep("__BADGE_IDLE_ENABLED__",!!cfg.badgeIdleEnabled);
+  rep("__BADGE_IDLE_TEXT_B64__",btoa(String.fromCharCode(...new TextEncoder().encode(cfg.badgeIdleText||""))));
+  rep("__BADGE_IDLE_COLOR__",safeColor(cfg.badgeIdleColor,"#2a2e39"));
+  rep("__BADGE_IDLE_TEXT_COLOR__",safeColor(cfg.badgeIdleTextColor,"#ffffff"));
+  rep("__BADGE_IDLE_BLINK_ENABLED__",!!cfg.badgeIdleBlinkEnabled);
+  rep("__SRC_LEFT__",!!cfg.srcLeft);rep("__SRC_ROW1__",!!cfg.srcRow1);rep("__SRC_ROW2__",!!cfg.srcRow2);
+  rep("__SRC_LIVE_COLOR__",safeColor(cfg.srcLiveColor,"#35d07f"));
+  rep("__SRC_POLLING_COLOR__",safeColor(cfg.srcPollingColor,"#64b5f6"));
+  rep("__SRC_WAITING_COLOR__",safeColor(cfg.srcWaitingColor,"#ffbe50c7"));
+  rep("__SRC_STALE_COLOR__",safeColor(cfg.srcStaleColor,"#ff6b6b"));
+  rep("__LEFT_LAYOUT__",cfg.leftLayout==="big"?"big":"top");
+  rep("__REFRESH_MS__",Math.floor(cl(cfg.refreshInterval,5,300)*1000));
+  rep("__ALERT_COOLDOWN_MS__",Math.floor(cl(cfg.alertCooldown,0,86400)*1000));
+  rep("__LAYOUT_MODE__",cfg.layoutMode);
+  rep("__OPT_FRAME_RATE_LEFT__",cfg.optFrameRateLeft);
+  rep("__OPT_FRAME_RATE_ROW1__",cfg.optFrameRateRow1);
+  rep("__OPT_FRAME_RATE_ROW2__",cfg.optFrameRateRow2);
+  rep("__OPT_TEXT_SHADOW__",cfg.optNoTextShadow?"none":"0 1px 3px rgba(0,0,0,.65)");
+  rep("__OPT_ITEM_FILTER__",cfg.optNoBrightnessFilter?"none":
+    "brightness("+cl(cfg.brightness,0.2,2)+")");
+  rep("__OPT_DOM_FLUSH_MS__",cfg.optSlowDomUpdate?500:200);
+  rep("__OPT_STOP_BADGE_BLINK__",!!cfg.optStopBadgeBlink);
+  rep("__OPT_BADGE_ANIM__",cfg.optStopBadgeBlink?"none":
+    "badgeBlink "+Math.max(0.2,cfg.badgeSpeed)+"s ease-in-out infinite");
+  rep("__OPT_BADGE_IDLE_ANIM__",cfg.optStopBadgeBlink?"none":
+    "badgeBlink "+cl(cfg.badgeIdleBlinkSpeed,0.2,60)+"s ease-in-out infinite");
+  rep("__LEFT_JSON__",jsonEscaped(cfg.left,cfg));
+  rep("__ROW1_JSON__",jsonEscaped(cfg.row1,cfg));
+  rep("__ROW2_JSON__",jsonEscaped(cfg.row2,cfg));
+  return html;
+}
+async function placeWindow(cfg){
+  const t=window.__TAURI__;
+  if(!t||!t.window)return;
+  try{
+    const win=t.window.getCurrentWindow();
+    // Actual taskbar rect from Rust (physical px -> logical px), so a
+    // taskbar dragged taller/up is detected. The strip stays anchored
+    // to the empty space at the screen bottom; it does not follow the
+    // taskbar upward (see tickerGeometry in shared.js).
+    let rect=null;
+    try{
+      const r=await tauriInvoke("taskbar_rect",{});
+      if(r&&r.right>r.left&&r.bottom>r.top){
+        const dpr=window.devicePixelRatio||1;
+        rect={left:r.left/dpr,top:r.top/dpr,
+              right:r.right/dpr,bottom:r.bottom/dpr};
+        // Taskbar on another monitor: fall back to availHeight math.
+        if(rect.right<=0||rect.left>=screen.width)rect=null;
+      }
+    }catch(e){}
+    const g=tickerGeometry(screen.width,screen.height,rect,
+      cfg.heightAdjust,screen.availHeight,cfg.tickerPosition);
+    const key=[g.x,g.y,g.width,g.height,cfg.tickerPosition].join(",");
+    if(window.__lastTickerGeom===key&&window.__appbarSyncedFor===key)
+      return; // unchanged: no churn
+    if(window.__placeRetryKey!==key){
+      window.__placeRetryKey=key;window.__placeRetries=0;
+    }
+    window.__lastTickerGeom=key;
+    await win.setSize(new t.window.LogicalSize(g.width,g.height));
+    await win.setPosition(new t.window.LogicalPosition(g.x,g.y));
+    await win.setIgnoreCursorEvents(true);
+    // AppBar: reserve exactly this strip height on this edge with
+    // the shell, so maximized windows stop at the ticker instead
+    // of sliding underneath it. Rust QUERYPOS/SETPOS may slide the
+    // strip past the taskbar; the geometry key above stays the
+    // desired size, so the 1s re-check does not fight that move.
+    // Height/position changes land here again and re-reserve.
+    try{
+      const ok=await tauriInvoke("appbar_sync",{
+        edge:cfg.tickerPosition==="top"?"top":"bottom",
+        heightPx:Math.round(g.height*(window.devicePixelRatio||1))});
+      if(ok)window.__appbarSyncedFor=key;
+    }catch(e){}
+    // Verify the strip actually stuck to the edge. At boot the shell
+    // could leave it floating below the top edge (toggling top/bottom
+    // in Settings used to be the only fix because that changed the
+    // geometry key); if the real window y is off, clear the synced
+    // flag so the 1s re-check places it again (capped, no churn).
+    // Expected y accounts for the shell sliding the strip past a
+    // taskbar on the same edge.
+    try{
+      const dpr=window.devicePixelRatio||1;
+      const pos=await win.outerPosition();
+      const actualY=pos.y/dpr;
+      let expectedY;
+      if(cfg.tickerPosition==="top"){
+        expectedY=(rect&&rect.bottom<=screen.height/2&&rect.top<g.height)
+          ?rect.bottom:0;
+      }else{
+        expectedY=(rect&&rect.top>=screen.height/2&&
+          rect.bottom>screen.height-g.height)
+          ?rect.top-g.height:screen.height-g.height;
+      }
+      if(Math.abs(actualY-expectedY)>2&&
+         (window.__placeRetries||0)<5){
+        window.__placeRetries=(window.__placeRetries||0)+1;
+        window.__appbarSyncedFor=null;
+      }
+    }catch(e){}
+    // Window starts hidden (tauri.conf) so it never flashes at the
+    // wrong edge; show it once the first placement has run.
+    if(!window.__tickerShown){
+      window.__tickerShown=true;
+      try{await win.show();}catch(e){}
+    }
+  }catch(e){}
+}
+function loadConfigFresh(){
+  try{return tryParseConfig(localStorage.getItem(CONFIG_KEY))||loadConfig();}
+  catch(e){return loadConfig();}
+}
+function nonLiveSignature(c){
+  const copy=Object.assign({},c);
+  for(const k of ["layoutMode","tickerPosition",
+    "optFrameRateLeft","optFrameRateRow1",
+    "optFrameRateRow2","optNoTextShadow","optNoBrightnessFilter",
+    "optSlowDomUpdate","optOpaqueBackground","optStopBadgeBlink",
+    "badgeSize","badgeOpacity","badgeSpeed","badgeIdleBlinkSpeed",
+    "badgeIdleBlinkEnabled","offsetLeft","offsetRow1","offsetRow2",
+    "resourceOptVersion","optFrameCap30","optMenuFrameCap"])delete copy[k];
+  return JSON.stringify(copy);
+}
+let liveOnlySignature=null;
+let tickerReady=false,pendingLive=null;
+// 레이아웃/저사양/배지 실시간 반영 (페이지 재로드 없음).
+// Rust apply_live_config 명령이 이 함수를 메인 창에서 직접 호출한다.
+// 설정창 이벤트(live-config)와 storage 이벤트도 같은 경로로 들어온다.
+window.__applyLiveConfig=function(d){
+  d=d||{};
+  // 원본 실시간 값을 메인 창 저장소에도 병합해 둔다. 창끼리 저장소가
+  // 공유되지 않아도, 실시간 적용이 실패한 채 재로드/재시작하면
+  // substitute()가 새 배지 크기 등으로 다시 그린다.
+  if(d.live&&typeof d.live==="object"){
+    try{
+      const merged=loadConfigFresh();
+      for(const k of LIVE_CONFIG_KEYS)
+        if(d.live[k]!==undefined)merged[k]=d.live[k];
+      saveConfig(merged);
+      if(window.__tickerCfg)
+        for(const k of LIVE_CONFIG_KEYS)
+          if(d.live[k]!==undefined)window.__tickerCfg[k]=d.live[k];
+    }catch(e){}
+  }
+  // 템플릿 스크립트 실행 전이면 레이아웃/프레임률까지는 못 바꾸므로
+  // 최신 payload를 보관했다가 부팅 완료 시 다시 적용한다.
+  // (배지 크기 등은 위 폴백이 지금 바로 적용한다.)
+  if(!tickerReady)pendingLive=d;
+  if(window.__setLayoutMode&&d.layoutMode)window.__setLayoutMode(d.layoutMode);
+  if(d.tickerPosition&&window.__tickerCfg){
+    window.__tickerCfg.tickerPosition=
+      d.tickerPosition==="top"?"top":"bottom";
+    placeWindow(window.__tickerCfg);
+  }
+  if(window.__setResourceOptions)window.__setResourceOptions(d.options);
+  if(window.Engine&&Engine.applyResourceOptions)
+    Engine.applyResourceOptions(d.options);
+  liveOnlySignature=nonLiveSignature(loadConfigFresh());
+};
+function livePayloadFromConfig(cfg){
+  return{layoutMode:cfg.layoutMode,
+    tickerPosition:cfg.tickerPosition==="top"?"top":"bottom",
+    options:resourceOptionsPayload(cfg),
+    live:liveConfigSubset(cfg)};
+}
+(async function boot(){
+  const cfg=loadConfig();appLanguage=cfg.language;
+  window.__tickerCfg=cfg;
+  liveOnlySignature=nonLiveSignature(cfg);
+  placeWindow(cfg);emitTrayLabels();
+  // Fallback: never leave the strip hidden if placement failed.
+  setTimeout(()=>{
+    if(window.__tickerShown)return;
+    window.__tickerShown=true;
+    try{
+      const t=window.__TAURI__;
+      if(t&&t.window)t.window.getCurrentWindow().show();
+    }catch(e){}
+  },3000);
+  // Boot race guard: force one full re-placement shortly after
+  // start, the same thing toggling top/bottom in Settings did.
+  // If the first placement was undone by the shell while the
+  // appbar registration settled, this sticks it to the edge
+  // without the user touching Settings.
+  setTimeout(()=>{
+    window.__appbarSyncedFor=null;
+    placeWindow(window.__tickerCfg);
+  },1500);
+  // Re-check the taskbar once a second: dragging it taller/up (or
+  // back) re-anchors the strip to the empty space below it without
+  // following it. placeWindow skips work when nothing changed.
+  setInterval(()=>placeWindow(window.__tickerCfg),1000);
+  window.addEventListener("resize",()=>placeWindow(window.__tickerCfg));
+  let template="";
+  try{template=await (await fetch("ticker_template.html")).text();}
+  catch(e){document.body.textContent="ticker_template.html not found";return;}
+  const html=substitute(template,cfg);
+  const doc=new DOMParser().parseFromString(html,"text/html");
+  const style=doc.querySelector("style");
+  if(style){
+    const st=document.createElement("style");
+    st.textContent=style.textContent+
+      '\nhtml,body{font-family:"Segoe UI",-apple-system,"Helvetica Neue",sans-serif}';
+    document.head.appendChild(st);
+  }
+  document.body.dataset.layout=cfg.layoutMode;
+  document.body.innerHTML=doc.body.innerHTML.replace(/<script[\s\S]*?<\/script>/g,"");
+  const scriptText=[...doc.querySelectorAll("script")].map(s=>s.textContent).join("\n");
+  new Function(scriptText)();
+  tickerReady=true;
+  // 부팅 중에 도착한 실시간 변경(배지 크기 등)과, Rust 폴백이
+  // localStorage에 남긴 pending payload를 여기서 확정 적용한다.
+  // 저장소 최신값 동기화를 먼저 하고 pending을 마지막에 얹는다.
+  try{
+    const fresh=loadConfigFresh();
+    // Force the boot-end placement to run in full (not the
+    // geometry-key early return) so the saved top/bottom edge
+    // is re-asserted once the template is up.
+    window.__appbarSyncedFor=null;
+    window.__applyLiveConfig(livePayloadFromConfig(fresh));
+    let pending=pendingLive;pendingLive=null;
+    if(!pending){
+      const raw=localStorage.getItem("docktickertape.pendingLive");
+      if(raw){try{pending=JSON.parse(raw);}catch(e){}}
+    }
+    try{localStorage.removeItem("docktickertape.pendingLive");}catch(e){}
+    if(pending)window.__applyLiveConfig(pending);
+  }catch(e){}
+  Engine.restartDataEngine(cfg);
+  resolveLocalLogos(cfg);
+  const t=window.__TAURI__;
+  if(t&&t.event&&t.event.listen){
+    t.event.listen("config-changed",()=>location.reload()).catch(()=>{});
+    t.event.listen("live-config",ev=>window.__applyLiveConfig(ev.payload)).catch(()=>{});
+  }
+  window.addEventListener("storage",e=>{
+    if(e.key!==CONFIG_KEY)return;
+    const fresh=loadConfigFresh();
+    if(nonLiveSignature(fresh)===liveOnlySignature){
+      // 레이아웃/저사양/배지만 바뀐 저장: 재로드는 생략하되, 실시간
+      // 전달이 실패했을 경우를 위해 여기서도 직접 적용한다.
+      // (예전에는 그냥 return해서 전달 실패 시 배지 크기가 옛 값에
+      //  영원히 머물렀다.)
+      window.__applyLiveConfig(livePayloadFromConfig(fresh));
+      return;
+    }
+    location.reload();
+  });
+})();
+</script>
+</body></html>

@@ -1,0 +1,20 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><title>Dock TickerTape Beta</title>
+<style>body{font-family:"Segoe UI",sans-serif;background:#1e1e1e;color:#eee;text-align:center;padding:24px}
+img.icon{width:64px;height:64px}img.qr{width:140px;height:140px;display:block;margin:12px auto}
+button{background:#333;color:#eee;border:1px solid #666;padding:5px 12px;cursor:pointer;border-radius:4px;margin:2px}
+a{color:#64b5f6}</style></head><body>
+<img class="icon" src="AppIcon.png" alt="">
+<h2>Dock TickerTape <span style="background:#ffd500;color:#000;border-radius:4px;padding:1px 8px;font-size:15px">BETA</span></h2>
+<p>Version 1.0<br><br>© 2026 vividii kim<br>All rights reserved.</p>
+<img class="qr" src="bmc_qr.png" alt="Buy Me a Coffee QR">
+<p><a href="https://buymeacoffee.com/vividiikim" onclick="return openExt(this.href)">Support on Buy Me a Coffee</a><br>
+<a href="https://muse.ai/s/dock-tickertape-baepo-hompeiji-xkl74xgxoxqqkxmxm/MvNK5q5lmoSAE3G9UBtJI2PZ9eEe0vVyL83fRo_ybj0" onclick="return openExt(this.href)">Homepage</a></p>
+<button onclick="window.close()">OK</button>
+<script>
+function openExt(url){
+  const t=window.__TAURI__;
+  if(t&&t.core&&t.core.invoke){t.core.invoke("open_url",{url:url});return false;}
+  window.open(url,"_blank");return false;
+}
+</script>
+</body></html>

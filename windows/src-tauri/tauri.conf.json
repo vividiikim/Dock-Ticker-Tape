@@ -1,0 +1,46 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "Dock TickerTape Beta",
+  "version": "1.0.0",
+  "identifier": "local.docktickertape.app",
+  "build": {
+    "frontendDist": "../src"
+  },
+  "app": {
+    "withGlobalTauri": true,
+    "windows": [
+      {
+        "label": "main",
+        "title": "Dock TickerTape Beta",
+        "width": 1920,
+        "height": 64,
+        "x": 0,
+        "y": 1016,
+        "decorations": false,
+        "visible": false,
+        "transparent": true,
+        "alwaysOnTop": true,
+        "skipTaskbar": true,
+        "resizable": false,
+        "focusable": false,
+        "shadow": false
+      }
+    ],
+    "security": {
+      "csp": null
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": "all",
+    "icon": [
+      "icons/32x32.png",
+      "icons/128x128.png",
+      "icons/256x256.png",
+      "icons/icon.ico"
+    ],
+    "publisher": "vividii kim",
+    "shortDescription": "Dock TickerTape Beta — live market ticker tape for Windows",
+    "longDescription": "Dock TickerTape Beta turns the bottom of your Windows screen into a live market ticker tape (crypto, stocks, FX, commodities) with surge/drop badges. Support: https://buymeacoffee.com/vividiikim"
+  }
+}

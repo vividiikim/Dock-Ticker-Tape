@@ -1,0 +1,81 @@
+<!DOCTYPE html><html><head><meta charset="utf-8">
+<title>Dock TickerTape Beta — Settings</title>
+<style>
+*{box-sizing:border-box}
+html,body{height:100%}
+body{font-family:"Segoe UI",sans-serif;background:#1e1e1e;color:#eee;margin:0;font-size:13px;
+ display:flex;flex-direction:column;height:100vh;overflow:hidden}
+.app-header{display:flex;align-items:center;gap:12px;padding:10px 14px;
+ border-bottom:1px solid #444;background:#242424;flex:none}
+.app-header img{width:44px;height:44px;border-radius:8px}
+.app-header .app-name{font-size:20px;font-weight:700}
+.app-header .beta-badge{background:#ffd500;color:#000;font-weight:800;border-radius:4px;
+ padding:2px 8px;font-size:13px;letter-spacing:.5px}
+.app-header .app-sub{color:#aaa;font-size:12px}
+.columns{display:flex;align-items:stretch;flex:1;min-height:0}
+.left{width:462px;flex:none;padding:12px;overflow-y:auto;min-width:0}
+/* Draggable divider between the two columns (double-click resets). */
+.splitter{flex:none;width:8px;cursor:col-resize;background:#2a2a2a;
+ border-left:1px solid #444;border-right:1px solid #444;touch-action:none}
+.splitter:hover,.splitter:focus-visible{background:#3a5a7a;outline:none}
+body.resizing-columns{cursor:col-resize;user-select:none}
+.right{flex:1;padding:12px;overflow-y:auto;min-width:0}
+h3{font-size:16px;margin:16px 0 8px}
+h3:first-child{margin-top:0}
+textarea{width:100%;height:110px;background:#2a2a2a;color:#eee;border:1px solid #555;
+ font-family:Consolas,monospace;font-size:12px}
+input[type=text],input[type=number],select{background:#2a2a2a;color:#eee;border:1px solid #555;padding:3px 6px}
+.row{display:flex;align-items:center;gap:8px;margin:5px 0}
+.row label{width:240px;flex:none}
+.row input[type=number],.row input.num{width:70px}
+input[type=color]{width:70px;height:24px;padding:0;border:1px solid #555;background:#2a2a2a}
+.check{display:flex;align-items:center;gap:6px;margin:5px 0}
+.check input[type=checkbox]{flex:none;margin:0;cursor:pointer}
+button{background:#333;color:#eee;border:1px solid #666;padding:5px 12px;cursor:pointer;border-radius:4px;
+ white-space:nowrap;word-break:keep-all}
+button:hover{background:#444}
+/* Search row: the field absorbs the squeeze; the Search button and the
+   section picker never shrink, so their text always stays horizontal. */
+.search-row{flex-wrap:nowrap}
+#searchResults{width:100%;height:120px;background:#2a2a2a;color:#eee;border:1px solid #555}
+#searchField{flex:1 1 auto;min-width:0;width:auto}
+.search-row button,.search-row select{flex:none;white-space:nowrap}
+.guide{white-space:pre-line;margin:8px 0}
+.status{font-size:11px;min-height:14px}
+#diagnostics{font-family:Consolas,monospace;font-size:11px;line-height:15px;white-space:pre-wrap;width:100%}
+.buttons{padding:10px 12px;display:flex;gap:8px;flex:none}
+.legend{font-size:11px;width:100%}
+/* Support / Homepage: last item in the right column (scrolls with the
+   right-hand settings), so the window is split left/right only and the
+   box no longer takes a fixed band across the bottom. */
+.support-box{border:1px solid #555;border-radius:8px;background:#242424;
+ padding:10px 16px;margin:20px 0 4px;
+ display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:18px}
+.support-qr{width:104px;height:104px;flex:none;display:block;background:#fff}
+.support-main{text-align:center;flex:1;min-width:220px}
+.support-main h3{margin:0 0 6px}
+.support-main button{display:block;margin:6px auto}
+.support-url{font-size:11px;color:#aaa;margin:4px 0}
+</style>
+<script src="shared.js"></script>
+</head><body>
+<div class="app-header">
+  <img src="AppIcon.png" alt="Dock TickerTape Beta">
+  <div>
+    <span class="app-name">Dock TickerTape</span>
+    <span class="beta-badge">BETA</span>
+    <div class="app-sub" id="appSub">Dock TickerTape Beta — Settings</div>
+  </div>
+</div>
+<div class="columns" id="columns">
+  <div class="left" id="leftCol"></div>
+  <div class="splitter" id="colSplitter" role="separator" aria-orientation="vertical"
+       tabindex="0" title="Drag to resize / Double-click to reset"></div>
+  <div class="right" id="rightCol"></div>
+</div>
+<div class="buttons">
+  <button id="saveBtn"></button>
+  <button id="resetBtn"></button>
+</div>
+<script src="settings.js"></script>
+</body></html>
