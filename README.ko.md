@@ -16,11 +16,12 @@ macOS 13 이상이 필요합니다 (Apple Silicon 또는 Intel).
 [Releases](https://github.com/vividiikim/Dock-Ticker-Tape/releases/latest)에서
 `DockTickerTape_v1.0_macOS.dmg`를 받아 열고, **Dock TickerTape.app**을
 **응용 프로그램** 바로가기로 끌어다 넣으세요. 첫 실행 경고 안내는
-[macOS README](macos/README.ko.md)를 보세요.
+[macOS README](macos/native/README.ko.md)를 보세요.
 
 ## 소스 코드
 
-- **macOS** — [`macos/`](macos/) · [macOS README](macos/README.ko.md)
+- **macOS (Native)** — [`macos/native/`](macos/native/) · [macOS Native README](macos/native/README.ko.md)
+- **macOS (WebView)** — [`macos/webview/`](macos/webview/) · [macOS WebView README](macos/webview/README.ko.md)
 - **Windows (Beta, 준비 중)** — [`windows/`](windows/) · [Windows README](windows/README.ko.md)
 
 ## 후원 / 정보

@@ -15,11 +15,12 @@ Requires macOS 13 or later (Apple Silicon or Intel).
 
 Download `DockTickerTape_v1.0_macOS.dmg` from [Releases](https://github.com/vividiikim/Dock-Ticker-Tape/releases/latest),
 open it, and drag **Dock TickerTape.app** onto the **Applications** shortcut.
-See the [macOS README](macos/README.md) for the first-launch warning steps.
+See the [macOS README](macos/native/README.md) for the first-launch warning steps.
 
 ## Source code
 
-- **macOS** — [`macos/`](macos/) · [macOS README](macos/README.md)
+- **macOS (Native)** — [`macos/native/`](macos/native/) · [macOS Native README](macos/native/README.md)
+- **macOS (WebView)** — [`macos/webview/`](macos/webview/) · [macOS WebView README](macos/webview/README.md)
 - **Windows (Beta, coming soon)** — [`windows/`](windows/) · [Windows README](windows/README.md)
 
 ## Support / About
